@@ -9,10 +9,13 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import dev.msouza.agenda_automotiva.enuns.Role;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
@@ -30,18 +33,23 @@ public class User implements UserDetails {
   private String userName;
   private String password;
   private String name;
+
+  @Enumerated(EnumType.STRING)
   private Role role;
-  @OneToMany(mappedBy = "user")
-  private List<Client>clients;
+
+  @ManyToOne
+  @JoinColumn(name = "company_id")
+  private Company company;
+
   public User() {}
   
-  public User(Long id, String userName, String password, String name, Role role, List<Client> clients) {
+  public User(Long id, String userName, String password, String name, Role role, Company company) {
     this.id = id;
     this.userName = userName;
     this.password = password;
     this.name = name;
     this.role = role;
-    this.clients = clients;
+    this.company = company;
   }
 
   @Override

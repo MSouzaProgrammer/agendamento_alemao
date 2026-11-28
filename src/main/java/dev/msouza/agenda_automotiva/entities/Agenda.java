@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -17,7 +18,7 @@ import lombok.Setter;
 @Table(name = "agendas")
 public class Agenda {
 
-  @Id 
+  @Id
   @GeneratedValue(strategy = GenerationType.AUTO)
   private Long id;
 
@@ -25,14 +26,20 @@ public class Agenda {
   private Client client;
 
   @ManyToOne
+  @JoinColumn(name = "company_id")
+  private Company company;
+
+  @ManyToOne
   private Vehicle vehicle;
   private Schedules schedules;
   private TypeOfWash typeOfWash;
 
   public Agenda() {}
-  public Agenda(Long id, Client client, Vehicle vehicle, Schedules schedules, TypeOfWash typeOfWash) {
+
+  public Agenda(Long id, Client client, Company company, Vehicle vehicle, Schedules schedules, TypeOfWash typeOfWash) {
     this.id = id;
     this.client = client;
+    this.company = company;
     this.vehicle = vehicle;
     this.schedules = schedules;
     this.typeOfWash = typeOfWash;

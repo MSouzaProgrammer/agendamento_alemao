@@ -7,7 +7,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -24,22 +25,22 @@ public class Client {
   private Long id;
   private String name;
   private String number;
+
   @OneToMany(mappedBy = "client")
   private List<Vehicle> vehicles;
 
-  @ManyToOne
-  @JoinColumn(name = "user_id")
-  private User user;
+  @ManyToMany
+  @JoinTable(name = "company_clients", joinColumns = @JoinColumn(name = "client_id"), inverseJoinColumns = @JoinColumn(name = "company_id"))
+  private List<Company> company;
 
   public Client() {
   }
 
-  public Client(Long id, String name, String number, List<Vehicle> vehicles, User user) {
+  public Client(Long id, String name, String number, List<Vehicle> vehicles, List<Company> company) {
     this.id = id;
     this.name = name;
     this.number = number;
     this.vehicles = vehicles;
-    this.user = user;
+    this.company = company;
   }
-
 }
