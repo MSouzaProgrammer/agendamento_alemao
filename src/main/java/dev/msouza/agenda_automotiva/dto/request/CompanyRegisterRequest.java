@@ -7,7 +7,7 @@ public record CompanyRegisterRequest(
   @NotBlank
   String name,
   @NotBlank
-  @Size(min = 18, max = 18)
+  @Size(min = 14, max = 14)
   String cnpj,
   @NotBlank
   String address
